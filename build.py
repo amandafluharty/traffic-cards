@@ -137,7 +137,10 @@ def to_record(f):
         mid = line[0][len(line[0]) // 2]
         town, region = nearest_town(mid[0], mid[1])
     route = str(a.get("Route") or "").strip()
-    road = (a.get("RoadName") or "").strip() or ROUTES.get(route) or (f"Route {route}" if route else "State highway")
+    road = (a.get("RoadName") or "").strip()
+    if road.isupper() and route in ROUTES:  # e.g. "KUHIO HIGHWAY" -> "Kūhiō Hwy"
+        road = ROUTES[route]
+    road = road or ROUTES.get(route) or (f"Route {route}" if route else "State highway")
     remarks = " ".join((a.get("Remarks") or "").split())
     return {
         "id": a["OBJECTID"],
@@ -254,7 +257,7 @@ def main():
         "regions": {"north": "North", "east": "East", "lihue": "Līhuʻe", "south": "South", "west": "West"},
     }
     data_js = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = (HERE / "template.html").read_text().replace("/*__DATA__*/null", data_js)
+    html = (HERE / "template.html").read_text(encoding="utf-8").replace("/*__DATA__*/null", data_js)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

@@ -12,40 +12,56 @@
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{font-size:16px}html.big{font-size:20px}
 body{margin:0;font:1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-.tools{margin:8px 0 0}
-.tools button{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
-.tools button[aria-pressed="true"]{background:var(--accent);border-color:#d9b92a}
 .wrap{max-width:1000px;margin:0 auto;padding:12px 14px 28px}
 h1{font-size:1.5rem;margin:.2rem 0 .1rem}
 h2{font-size:1.15rem;margin:1.6rem 0 .6rem}
 .sub{color:var(--muted);font-size:.9rem;margin:0}
-.summary{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.stat{background:#faf6df;border:1px solid #efe3a0;border-radius:10px;padding:8px 12px;font-size:.9rem}
-.stat b{font-size:1.2rem;display:block;line-height:1.1}
 .filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--accent);border-color:#d9b92a;font-weight:600}
 #map{height:340px;border-radius:12px;border:1px solid var(--line);margin:8px 0;z-index:0}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--muted);margin:2px 0 6px}
 .legend i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px}
-.cards{display:grid;gap:10px}
-.card{border:1px solid var(--line);border-left:6px solid var(--shoulder);border-radius:10px;padding:10px 12px;background:var(--card)}
+.cards{display:grid;gap:8px}
+.card{border:1px solid var(--line);border-left:6px solid var(--shoulder);border-radius:10px;padding:8px 12px;background:var(--card)}
 .card.sev3{border-left-color:var(--full)}.card.sev2{border-left-color:var(--lane)}.card.sev1{border-left-color:var(--shoulder)}
 .card .top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .card h3{margin:0;font-size:1.02rem}
-.where{color:var(--muted);font-size:.88rem}
+.where{color:var(--muted);font-size:.92rem}.where b{color:var(--ink)}
 .when{margin:6px 0 4px;font-weight:600}
 .now{display:inline-block;background:var(--full);color:#fff;border-radius:6px;padding:1px 7px;font-size:.75rem;margin-left:6px;vertical-align:middle}
 .chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
 .chip{font-size:.76rem;border-radius:6px;padding:2px 8px;background:#eef1f4;color:#333}
 .chip.s3{background:#fde4e4;color:#8e1b1b}.chip.s2{background:#fff0d6;color:#7a4a00}
-details{margin-top:6px;font-size:.88rem}
+details{margin-top:2px;font-size:.84rem}
 summary{cursor:pointer;color:#0b5cab}
 details ul{margin:6px 0 0;padding-left:18px}
 .note{color:var(--muted);font-size:.84rem;margin-top:6px}
 .showmap{border:0;background:none;color:#0b5cab;cursor:pointer;font:inherit;font-size:.85rem;padding:0;white-space:nowrap}
 .empty{padding:14px;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
 .weekly{overflow-wrap:anywhere}.weekly h3{font-size:1rem;margin:16px 0 4px}.weekly .item{border-left:4px solid var(--line);padding:2px 0 2px 10px;margin:8px 0}.weekly .area{font-weight:600}.weekly .item{border-left-width:6px}.weekly .item.sev3{border-left-color:var(--full)}.weekly .item.sev2{border-left-color:var(--lane)}.weekly .item.sev1{border-left-color:var(--shoulder)}.weekly .item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:2px}#focusbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#faf6df;border:1px solid #efe3a0;border-radius:10px;padding:6px 12px;margin:8px 0;font-size:.9rem}#focusbar button{border:1px solid #d9b92a;background:var(--accent);border-radius:999px;padding:3px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.rightnow{border-radius:12px;padding:12px 14px;margin:12px 0 6px;border:1px solid #f3b4b4;background:#fdecec}
+.rightnow.lane{border-color:#f2cf8f;background:#fff4e0}.rightnow.clear{border-color:#b9dfc0;background:#eaf7ec}
+.rightnow .head{font-size:1.15rem;font-weight:700;line-height:1.25}
+.rightnow .clock{font-weight:600;color:var(--muted);font-size:.85rem;display:block;margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+.rightnow ul{margin:6px 0 0;padding-left:18px}.rightnow li{margin:2px 0}
+.rightnow .next{margin-top:6px;font-size:.9rem;color:#333}
+.left{color:var(--muted);font-weight:400;font-size:.88rem}
+.card.idle{background:#fafbfc}
+details.card{margin:0;font-size:1rem}details.card>summary{list-style:none;color:var(--ink);cursor:pointer}
+details.card>summary::-webkit-details-marker{display:none}
+details.card h3::after{content:" ›";color:var(--muted);font-weight:400}details.card[open] h3::after{content:" ⌄"}
+details.card ul{font-size:.84rem}
+h2 .count{font-weight:400;color:var(--muted);font-size:.9rem}
+.more{margin-top:18px;border-top:1px solid var(--line);padding-top:10px;font-size:1rem}
+.more>summary{font-size:1.05rem;font-weight:700;color:var(--ink);padding:4px 0;list-style-position:inside}
+.more[open]>summary{margin-bottom:10px}
+.foot{margin-top:20px;color:var(--muted);font-size:.82rem;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.foot button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:3px 10px;font:inherit;cursor:pointer}
+.foot button[aria-pressed="true"]{background:var(--accent);border-color:#d9b92a}
+.embedded h1{display:none}
+.sevtxt{font-weight:600;color:var(--shoulder)}.sevtxt.s3{color:var(--full)}.sevtxt.s2{color:#a86400}
+.card .when{margin:4px 0 0}
 .scope{background:#f4f6f8;border-radius:10px;padding:10px 12px;font-size:.88rem;color:#333;margin:12px 0}
 a{color:#0b5cab}
 @media (max-width:560px){#map{height:280px}}
@@ -53,53 +69,56 @@ a{color:#0b5cab}
 </head>
 <body>
 <div class="wrap">
-  <h1>Kauaʻi Road Closures</h1>
-  <p class="sub" id="asof"></p>
-  <div class="tools"><button type="button" id="bigtext" aria-pressed="false">Larger text</button></div>
+  <h1 id="title">Kauaʻi Road Closures</h1>
 
-  <div class="summary" id="summary"></div>
+  <div class="rightnow" id="rightnow" role="status" aria-live="polite"></div>
   <div class="filters" id="filters" role="group" aria-label="Filter by region"></div>
   <div id="focusbar" hidden></div>
 
   <div id="map" role="region" aria-label="Map of closures"></div>
   <div class="legend">
     <span><i style="background:var(--full)"></i>Full closure</span>
-    <span><i style="background:var(--lane)"></i>Lane closure</span>
-    <span><i style="background:var(--shoulder)"></i>Shoulder / other</span>
+    <span><i style="background:var(--lane)"></i>Lane</span>
+    <span><i style="background:var(--shoulder)"></i>Shoulder</span>
+    <span><i style="background:repeating-linear-gradient(90deg,#999 0 5px,transparent 5px 8px)"></i>Faded = later</span>
   </div>
 
-  <h2 id="h-today">Today</h2>
+  <h2 id="h-now">Happening now <span class="count" id="n-now"></span></h2>
+  <div class="cards" id="nowlist"></div>
+  <h2 id="h-today">Later today <span class="count" id="n-today"></span></h2>
   <div class="cards" id="today"></div>
-  <h2 id="h-soon">Coming up this week</h2>
-  <div class="cards" id="soon"></div>
 
-  <div class="scope">
-    This list shows <b>planned</b> HDOT work on state highways. It does not include crashes, weather,
-    flooding or other emergency closures. Before you head out, check
-    <a href="https://hidot.hawaii.gov/highways/roadwork/kauai/" target="_blank" rel="noopener">HDOT’s Kauaʻi page</a>
-    and local news.
-  </div>
+  <details class="more" id="h-soon">
+    <summary>Coming up in the next 7 days <span class="count" id="n-soon"></span></summary>
+    <div class="cards" id="soon"></div>
+  </details>
 
-  <section class="weekly" id="weekly" hidden>
-    <h2>HDOT’s weekly list for Kauaʻi</h2>
-    <p class="note" id="weekly-week" style="margin-top:0"></p>
+  <details class="more weekly" id="weekly" hidden>
+    <summary>HDOT’s full written list</summary>
+    <p class="note" id="weekly-week"></p>
     <div id="weekly-note" class="scope"></div>
     <div id="weekly-body"></div>
     <p class="note">Copied from <a href="https://hidot.hawaii.gov/highways/roadwork/kauai/" target="_blank" rel="noopener">HDOT’s Kauaʻi lane closures page</a>, the official source.</p>
-  </section>
+  </details>
   <p class="note" id="weekly-missing" hidden>HDOT’s weekly list couldn’t be loaded just now. See
     <a href="https://hidot.hawaii.gov/highways/roadwork/kauai/" target="_blank" rel="noopener">HDOT’s Kauaʻi page</a>.</p>
 
-  <p class="note">Source: Hawaiʻi Department of Transportation, Highways Division. Data updates when HDOT publishes (usually weekly, with changes during the week).</p>
+  <div class="foot">
+    <span id="asof"></span><span>Planned HDOT work only.</span>
+    <button type="button" id="bigtext" aria-pressed="false">Larger text</button>
+  </div>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const D = /*__DATA__*/null;
 const TZ = 'Pacific/Honolulu';
+// On kauaiconnect.com the WordPress page already has the title, so hide ours inside the iframe.
+try { if (window.self !== window.top) document.documentElement.classList.add('embedded'); } catch(e) { document.documentElement.classList.add('embedded'); }
 const qs = new URLSearchParams(location.search);
 // ?now=2026-11-01T10:30 lets you preview the page as of a given Hawaiʻi time.
-const NOW = qs.get('now') ? Date.parse(qs.get('now') + (/[zZ]|[+-]\d\d:?\d\d$/.test(qs.get('now')) ? '' : '-10:00')) : Date.now();
+const FIXED_NOW = qs.get('now') ? Date.parse(qs.get('now') + (/[zZ]|[+-]\d\d:?\d\d$/.test(qs.get('now')) ? '' : '-10:00')) : null;
+let NOW = FIXED_NOW || Date.now();
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dayKey = ms => new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(ms);
@@ -115,32 +134,51 @@ function fmtRange(o){
   return dayKey(o.start) === dayKey(o.end) ? `${a} – ${b}` : `${a} – ${b} (${fmtDay(o.end)})`;
 }
 
-const today = dayKey(NOW);
+let today = dayKey(NOW);
 const daysAway = ms => Math.round((Date.parse(dayKey(ms)) - Date.parse(today)) / 86400000);
 const sevOf = r => (r.side === 'Full' || r.fact === 'Full') ? 3 : (r.fact === 'Lane' ? 2 : 1);
 const COLORS = {3:'#c62828', 2:'#e08a00', 1:'#5b7083'};
+// "5 hr 20 min" style countdown.
+function dur(ms){
+  const m = Math.max(1, Math.round(ms / 60000)), h = Math.floor(m / 60), r = m % 60;
+  return h ? (h + ' hr' + (r ? ' ' + r + ' min' : '')) : (m + ' min');
+}
+// "4 PM", or "12 AM Fri 12/11" when it ends on another day.
+const untilTxt = ms => fmtTime(ms) + (dayKey(ms) === today ? '' : ' ' + fmtDay(ms));
 
 // Group the per-day records into one card per closure location + type.
-const map = new Map();
-D.records.forEach(r => {
-  if (r.end < NOW) return;
-  const k = [r.route, r.bmp, r.emp, r.fact, r.side, r.type, r.reason, r.hours].join('|');
-  if (!map.has(k)) map.set(k, {key:k, occ:[], r});
-  map.get(k).occ.push(r);
-});
-const groups = [];
-map.forEach(g => {
-  g.occ.sort((a,b) => a.start - b.start);
-  const first = g.occ[0];
-  g.first = first;
-  g.active = first.start <= NOW;
-  g.isToday = g.active || dayKey(first.start) === today;
-  g.sev = sevOf(g.r);
-  g.remarks = g.occ.map(o => o.remarks).find(Boolean) || '';
-  if (!g.isToday && daysAway(first.start) > D.horizonDays) return;
-  groups.push(g);
-});
-groups.sort((a,b) => (b.sev - a.sev) || (a.first.start - b.first.start));
+// Re-run every minute (see tick()) so "happening now" stays right while the page sits open.
+let groups = [];
+let sevOverride = new Map();
+function buildGroups(){
+  today = dayKey(NOW);
+  const map = new Map();
+  D.records.forEach(r => {
+    if (r.end < NOW) return;
+    const k = [r.route, r.bmp, r.emp, r.fact, r.side, r.type, r.reason, r.hours].join('|');
+    if (!map.has(k)) map.set(k, {key:k, occ:[], r});
+    map.get(k).occ.push(r);
+  });
+  groups = [];
+  map.forEach(g => {
+    g.occ.sort((a,b) => a.start - b.start);
+    const first = g.occ[0];
+    g.first = first;
+    g.active = first.start <= NOW;
+    g.isToday = g.active || dayKey(first.start) === today;
+    g.when = g.active ? 'now' : (g.isToday ? 'later' : 'soon');
+    g.sev = sevOf(g.r);
+    g.remarks = g.occ.map(o => o.remarks).find(Boolean) || '';
+    if (!g.isToday && daysAway(first.start) > D.horizonDays) return;
+    groups.push(g);
+  });
+  // HDOT's written list wins on severity (keyed by closure, since first-day ids change as days pass).
+  groups.forEach(g => { if (sevOverride.has(g.key)) g.sev = sevOverride.get(g.key); });
+  // Happening now: worst first, then whichever ends soonest. Later: by start time.
+  groups.sort((a,b) => a.active && b.active ? ((b.sev - a.sev) || (a.first.end - b.first.end))
+    : (a.active !== b.active ? (a.active ? -1 : 1) : (a.first.start - b.first.start) || (b.sev - a.sev)));
+}
+buildGroups();
 
 let region = 'all';
 let focusIds = null, focusLabel = '';
@@ -148,54 +186,55 @@ let lmap, layerById = {};
 
 function renderFilters(){
   const el = document.getElementById('filters');
-  const opts = [['all','All Kauaʻi'], ...Object.entries(D.regions)];
+  const opts = [['all','All'], ...Object.entries(D.regions)];
   el.innerHTML = opts.map(([k,v]) => `<button type="button" data-r="${k}" aria-pressed="${k===region}">${esc(v)}</button>`).join('');
   el.querySelectorAll('button').forEach(b => b.onclick = () => { region = b.dataset.r; render(); });
 }
 
 function cardHtml(g){
   const r = g.r, f = g.first;
-  const sevLabel = g.sev === 3 ? 'Full closure' : (g.sev === 2 ? 'Lane closure' : (r.fact ? r.fact + ' closure' : 'Closure'));
+  const sevLabel = g.sev === 3 ? 'Full closure' : (g.sev === 2 ? 'Lane closure' : 'Shoulder work');
   const rt = r.route ? ` (Rt ${esc(r.route)})` : '';
-  const mp = (r.bmp != null && r.emp != null) ? ` · mile ${Math.min(r.bmp, r.emp).toFixed(1)}–${Math.max(r.bmp, r.emp).toFixed(1)}` : '';
-  const when = g.active ? `Now until ${fmtTime(f.end)}<span class="now">ACTIVE</span>`
-    : (g.isToday ? `Today ${fmtRange(f)}` : `${fmtDay(f.start)} ${fmtRange(f)}`);
-  const more = g.occ.length - 1;
+  const mp = (r.bmp != null && r.emp != null) ? ` · mi ${+Math.min(r.bmp, r.emp).toFixed(1)}–${+Math.max(r.bmp, r.emp).toFixed(1)}` : '';
+  const when = g.active ? `<b>until ${untilTxt(f.end)}</b>`
+    : (g.isToday ? `<b>${fmtTime(f.start)} – ${untilTxt(f.end)}</b>`
+    : `<b>${fmtDay(f.start)}, ${fmtRange(f)}</b>`);
   const list = g.occ.map(o => `<li>${fmtDay(o.start)} · ${fmtRange(o)}</li>`).join('');
-  return `<article class="card sev${g.sev}" id="c${g.first.id}">
-    <div class="top"><div><h3>${esc(r.road)}${rt}</h3>
-      <div class="where">${r.town ? 'Near ' + esc(r.town) : ''}${mp}</div></div>
-      ${r.line.length ? `<button class="showmap" type="button" data-focus="${g.first.id}" data-label="${esc(r.road)}${r.town ? ' · near ' + esc(r.town) : ''}">Show on map</button>` : ''}</div>
-    <div class="when">${when}</div>
-    <div class="chips"><span class="chip s${g.sev}">${esc(sevLabel)}</span>
-      ${r.type ? `<span class="chip">${esc(r.type)}</span>` : ''}
-      ${r.reason ? `<span class="chip">${esc(r.reason)}</span>` : ''}</div>
-    ${(more > 0 || g.remarks) ? `<details><summary>${more > 0 ? `${g.occ.length} scheduled days` : 'Details'}</summary>
-      ${more > 0 ? `<ul>${list}</ul>` : ''}
-      ${g.remarks ? `<p class="note">HDOT note: ${esc(g.remarks)}</p>` : ''}</details>` : ''}
-  </article>`;
+  // Two lines per card: road + map link, then type · place · time. Everything else is under "Details".
+  return `<details class="card sev${g.sev}${g.active ? '' : ' idle'}" id="c${g.first.id}"><summary>
+    <div class="top"><h3>${esc(r.road)}${rt}</h3>
+      ${r.line.length ? `<button class="showmap" type="button" data-focus="${g.first.id}" data-label="${esc(r.road)}${r.town ? ' · near ' + esc(r.town) : ''}">Map</button>` : ''}</div>
+    <div class="where"><span class="sevtxt s${g.sev}">${esc(sevLabel)}</span>${r.town ? ' near ' + esc(r.town) : ''} · ${when}</div></summary>
+      <ul>${list}</ul>
+      <p class="note">${[mp.replace(/^ · mi /, 'Mile '), r.type, r.reason].filter(Boolean).map(esc).join(' · ')}</p>
+      ${g.remarks ? `<p class="note">HDOT note: ${esc(g.remarks)}</p>` : ''}
+  </details>`;
 }
 
 function render(refit = true){
   renderFilters();
   const vis = groups.filter(g => region === 'all' || g.r.region === region);
-  const tAll = vis.filter(g => g.isToday), sAll = vis.filter(g => !g.isToday);
+  const by = (list, w) => list.filter(g => g.when === w);
+  const nAll = by(vis, 'now'), lAll = by(vis, 'later'), sAll = by(vis, 'soon');
   const sel = focusIds ? vis.filter(g => focusIds.has(g.first.id)) : vis;
-  const t = sel.filter(g => g.isToday), s = sel.filter(g => !g.isToday);
+  const lists = {now: by(sel, 'now'), later: by(sel, 'later'), soon: by(sel, 'soon')};
   const regionName = region === 'all' ? 'on Kauaʻi' : 'in this region';
-  document.getElementById('h-today').hidden = document.getElementById('today').hidden = !!focusIds && !t.length;
-  document.getElementById('h-soon').hidden = document.getElementById('soon').hidden = !!focusIds && !s.length;
-  document.getElementById('today').innerHTML = t.length ? t.map(cardHtml).join('')
-    : `<div class="empty">No planned state-highway closures today ${regionName}.</div>`;
-  document.getElementById('soon').innerHTML = s.length ? s.map(cardHtml).join('')
-    : `<div class="empty">Nothing else scheduled in the next ${D.horizonDays} days ${regionName}.</div>`;
-  const full = vis.filter(g => g.sev === 3).length;
-  document.getElementById('summary').innerHTML =
-    `<div class="stat"><b>${tAll.length}</b>today</div>` +
-    `<div class="stat"><b>${sAll.length}</b>coming up</div>` +
-    (full ? `<div class="stat" style="background:#fde4e4;border-color:#f3b4b4"><b>${full}</b>full closure${full>1?'s':''}</div>` : '');
+  const empty = {
+    now: `Nothing planned is happening right now ${regionName}.`,
+    later: `Nothing else starts later today ${regionName}.`,
+    soon: `Nothing else scheduled in the next ${D.horizonDays} days ${regionName}.`};
+  [['now','h-now','nowlist','n-now'], ['later','h-today','today','n-today'], ['soon','h-soon','soon','n-soon']].forEach(([w, h, box, n]) => {
+    const l = lists[w];
+    // Hide an empty section when it adds nothing: while focused, or "later today" when it's empty.
+    document.getElementById(h).hidden = document.getElementById(box).hidden = !l.length && (!!focusIds || w === 'later');
+    document.getElementById(box).innerHTML = l.length ? l.map(cardHtml).join('') : `<div class="empty">${empty[w]}</div>`;
+    if (n) document.getElementById(n).textContent = l.length ? `(${l.length})` : '';
+  });
+  // A closure picked on the map that's days away lives in the folded "Coming up" section: open it.
+  if (focusIds && lists.soon.length) document.getElementById('h-soon').open = true;
+  renderRightNow(nAll, lAll, sAll);
   document.getElementById('asof').textContent =
-    'Data pulled ' + new Intl.DateTimeFormat('en-US', {timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(D.generated) + ' HST';
+    'HDOT schedule checked ' + new Intl.DateTimeFormat('en-US', {timeZone: TZ, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}).format(D.generated) + ' HST';
   const fb = document.getElementById('focusbar');
   if (focusIds) {
     fb.hidden = false;
@@ -206,41 +245,80 @@ function render(refit = true){
   postHeight();
 }
 
+// The big "Right now" box at the top: what's in effect this minute, in plain words.
+function renderRightNow(nAll, lAll, sAll){
+  const el = document.getElementById('rightnow');
+  const where = region === 'all' ? '' : ' in ' + D.regions[region];
+  const clock = `<span class="clock">Right now${esc(where)} · ${fmtDay(NOW)}, ${fmtTime(NOW)}</span>`;
+  const place = g => esc(g.r.road) + (g.r.town ? ' near ' + esc(g.r.town) : '');
+  const towns = list => [...new Set(list.map(g => g.r.town || g.r.road))].map(esc).join(', ');
+  const next = [...lAll, ...sAll].sort((a, b) => a.first.start - b.first.start)[0];
+  const nextTxt = next ? `<div class="next"><b>Next to start:</b> ${place(next)} – ${next.sev === 3 ? 'full closure' : (next.sev === 2 ? 'lane closure' : 'shoulder work')}, ` +
+    (next.isToday ? `${fmtTime(next.first.start)} today (in ${dur(next.first.start - NOW)})` : `${fmtDay(next.first.start)} at ${fmtTime(next.first.start)}`) + `</div>` : '';
+  if (!nAll.length) {
+    el.className = 'rightnow clear';
+    el.innerHTML = clock + `<div class="head">No planned closures happening right now${esc(where)}</div>` + nextTxt;
+    return;
+  }
+  // Keep it short: road closures by name, lane closures as a list of towns. Shoulder work is
+  // counted in the headline only (it rarely slows anyone down); the cards below have the rest.
+  const full = nAll.filter(g => g.sev === 3), lane = nAll.filter(g => g.sev === 2);
+  el.className = 'rightnow' + (full.length ? '' : ' lane');
+  el.innerHTML = clock + `<div class="head">${nAll.length} closure${nAll.length > 1 ? 's' : ''} right now</div><ul>` +
+    full.map(g => `<li><b>Road closed:</b> ${place(g)}, until ${untilTxt(g.first.end)}</li>`).join('') +
+    (lane.length ? `<li><b>Lanes closed</b> near ${towns(lane)}</li>` : '') +
+    (!full.length && !lane.length ? `<li>Shoulder work only near ${towns(nAll)}</li>` : '') +
+    `</ul>`;
+}
+
+function fitMap(){
+  const chosenLayers = focusIds ? [...focusIds].map(id => layerById[id]).filter(Boolean) : [];
+  if (chosenLayers.length) lmap.fitBounds(L.featureGroup(chosenLayers).getBounds().pad(1.0), {maxZoom: 15});
+  else if (lmap.layers.getLayers().length) lmap.fitBounds(lmap.layers.getBounds().pad(0.3), {maxZoom: 13});
+  else lmap.fitBounds([[21.85, -159.8], [22.25, -159.28]]);
+}
+
 function drawMap(vis, refit){
   if (!lmap) {
     lmap = L.map('map', {scrollWheelZoom: false}).setView([22.04, -159.5], 10);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '© OpenStreetMap contributors'}).addTo(lmap);
     lmap.layers = L.featureGroup().addTo(lmap);
     lmap.on('click', () => clearSelection(false));
+    // Inside the WordPress iframe the map can start out 0 px wide, which makes fitBounds zoom out to the
+    // whole world. Refit once it actually has a size.
+    let sized = false;
+    if (window.ResizeObserver) new ResizeObserver(() => {
+      const el = document.getElementById('map');
+      if (!sized && el.offsetWidth > 50 && el.offsetHeight > 50) { sized = true; lmap.invalidateSize(); fitMap(); }
+    }).observe(document.getElementById('map'));
   }
   lmap.layers.clearLayers(); layerById = {};
   const dots = [];
   vis.forEach(g => {
     if (!g.r.line.length) return;
-    const chosen = !!focusIds && focusIds.has(g.first.id), dim = !!focusIds && !chosen;
+    const chosen = !!focusIds && focusIds.has(g.first.id);
+    // Faded: not the selected closure, or (with nothing selected) not happening right now.
+    const dim = focusIds ? !chosen : !g.active;
     const label = g.r.road + (g.r.town ? ' · near ' + g.r.town : '');
     const pick = () => selectClosures([g.first.id], label, false);
-    const l = L.polyline(g.r.line, {color: COLORS[g.sev], weight: chosen ? 9 : 7, opacity: dim ? .3 : .9, bubblingMouseEvents: false});
+    const l = L.polyline(g.r.line, {color: COLORS[g.sev], weight: chosen ? 9 : (dim ? 5 : 7), opacity: dim ? .35 : .9,
+      dashArray: (!g.active && !chosen) ? '6 6' : null, bubblingMouseEvents: false});
     l.on('click', pick);
-    l.bindPopup(`<b>${esc(g.r.road)}</b><br>${g.r.town ? 'Near ' + esc(g.r.town) + '<br>' : ''}${g.active ? 'Active now' : (g.isToday ? 'Today' : fmtDay(g.first.start))}, ${fmtRange(g.first)}`);
+    l.bindPopup(`<b>${esc(g.r.road)}</b><br>${g.r.town ? 'Near ' + esc(g.r.town) + '<br>' : ''}` +
+      (g.active ? `<b>Happening now</b> · until ${untilTxt(g.first.end)}` : `${g.isToday ? 'Later today' : fmtDay(g.first.start)}, ${fmtRange(g.first)}`));
     l.addTo(lmap.layers);
     layerById[g.first.id] = l;
     // A dot at the midpoint so short closures are visible at island zoom.
     const pts = g.r.line[0], mid = pts[Math.floor(pts.length / 2)];
-    const m = L.circleMarker(mid, {radius: chosen ? 11 : 8, color: chosen ? '#111' : '#fff', weight: chosen ? 3 : 2, fillColor: COLORS[g.sev], fillOpacity: dim ? .35 : 1, bubblingMouseEvents: false})
+    const m = L.circleMarker(mid, {radius: chosen ? 11 : (dim ? 5 : 8), color: chosen ? '#111' : '#fff', weight: chosen ? 3 : 2, fillColor: COLORS[g.sev], fillOpacity: dim ? .35 : 1, bubblingMouseEvents: false})
       .bindPopup(l.getPopup().getContent()).on('click', pick);
-    dots.push([g.sev, chosen ? 1 : 0, m]);
+    dots.push([g.sev + (dim ? 0 : 10), chosen ? 1 : 0, m]);
   });
-  // Dots go on top of every line; the selected one on top of all, then most severe first.
+  // Dots go on top of every line; the selected one on top of all, then happening-now, then most severe.
   dots.sort((a, b) => (a[1] - b[1]) || (a[0] - b[0])).forEach(d => d[2].addTo(lmap.layers));
   setTimeout(() => {
     lmap.invalidateSize();
-    if (refit) {
-      const chosenLayers = focusIds ? [...focusIds].map(id => layerById[id]).filter(Boolean) : [];
-      if (chosenLayers.length) lmap.fitBounds(L.featureGroup(chosenLayers).getBounds().pad(1.0), {maxZoom: 15});
-      else if (lmap.layers.getLayers().length) lmap.fitBounds(lmap.layers.getBounds().pad(0.3), {maxZoom: 13});
-      else lmap.fitBounds([[21.85, -159.8], [22.25, -159.28]]);
-    }
+    if (refit) fitMap();
     if (focusIds) {
       const first = [...focusIds].find(id => layerById[id]);
       if (first) layerById[first].openPopup();
@@ -308,6 +386,7 @@ function clearSelection(refit){
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-focus]');
+  if (b) e.preventDefault();  // the Map link sits inside a card's tap-to-expand summary
   if (b) selectClosures(b.dataset.focus.split(',').map(Number), b.dataset.label, true);
 });
 document.getElementById('focusbar').addEventListener('click', e => {
@@ -330,13 +409,12 @@ function renderWeekly(){
 // HDOT's written list is the authority on severity: where an item matches a closure, use its wording.
 (function(){
   if (!D.weekly) return;
-  const over = new Map();
+  const keyOf = new Map(groups.map(g => [g.first.id, g.key]));
   D.weekly.groups.forEach(g => g.items.forEach(i => {
     const t = i.segs.map(s => s.t).join(''), sev = sevOfText(t);
-    matchIds(t).forEach(id => over.set(id, Math.max(over.get(id) || 0, sev)));
+    matchIds(t).forEach(id => { const k = keyOf.get(id); sevOverride.set(k, Math.max(sevOverride.get(k) || 0, sev)); });
   }));
-  groups.forEach(g => { if (over.has(g.first.id)) g.sev = over.get(g.first.id); });
-  groups.sort((a, b) => (b.sev - a.sev) || (a.first.start - b.first.start));
+  buildGroups();
 })();
 // "Larger text" button: bumps every rem-based size by 25% and remembers the choice on this device.
 (function(){
@@ -354,6 +432,13 @@ function renderWeekly(){
   btn.onclick = () => setBig(!root.classList.contains('big'), true);
 })();
 render();
+// Keep "happening now" honest while the page sits open: recheck the clock every minute.
+if (!FIXED_NOW) setInterval(() => {
+  NOW = Date.now();
+  buildGroups();
+  if (focusIds && ![...focusIds].some(id => groups.some(g => g.first.id === id))) focusIds = null;
+  render(false);
+}, 60000);
 </script>
 </body>
 </html>
